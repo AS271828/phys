@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What kind of scientific realist are you?</title>
+<meta name="description" content="Rate how much you agree with 29 statements about physics. The quiz tells you which of the five types found in a survey of 384 physicists is closest to your own view. Along the way you are asked about your own philosophical position and, if you do research in physics, about your research, so you can see whether your label matches your type and how you compare with physicists like you.">
+<meta property="og:title" content="What kind of scientific realist are you?">
+<meta property="og:description" content="Rate how much you agree with 29 statements about physics. The quiz tells you which of the five types found in a survey of 384 physicists is closest to your own view. Along the way you are asked about your own philosophical position and, if you do research in physics, about your research, so you can see whether your label matches your type and how you compare with physicists like you.">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="ja" href="index.html">
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+:root{
+  --bg:#f6f4ef; --card:#fffdf9; --ink:#1f2328; --muted:#5f6670; --faint:#8a9099;
+  --line:#e2ddd3; --accent:#1f4e79; --accent-ink:#ffffff; --soft:#ece7dc;
+  --c1:#b9473f; --c2:#1f4e79; --c3:#2e7d52; --c4:#4f8fc4; --c5:#a67c12;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(31,35,40,.06);
+  --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",Georgia,serif;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15181c; --card:#1d2127; --ink:#e8e6e1; --muted:#a9afb7; --faint:#7d848d;
+    --line:#2f353d; --accent:#7fb2e5; --accent-ink:#10161d; --soft:#262b32;
+    --c1:#e07a70; --c2:#7fb2e5; --c3:#6cc495; --c4:#9cc7ee; --c5:#e0b54a;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;font-size:16px}
+a{color:var(--accent)}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;font-size:13px;color:var(--muted)}
+.top .brand{letter-spacing:.08em}
+.lang{color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+.lang:hover{color:var(--ink);border-color:var(--faint)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:28px 24px}
+@media (min-width:600px){.card{padding:36px 40px}}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(26px,6vw,34px);line-height:1.35;margin:4px 0 14px;letter-spacing:.01em}
+h2{font-size:15px;margin:32px 0 12px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.kicker{font-size:13px;color:var(--accent);font-weight:600;letter-spacing:.06em}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.meta span{font-size:13px;background:var(--soft);border-radius:999px;padding:3px 12px;color:var(--muted)}
+.hint{font-size:14px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px;margin:18px 0 26px}
+.btn{appearance:none;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:600;padding:12px 22px;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn.ghost:hover{border-color:var(--faint)}
+.btn:focus-visible,.choice:focus-visible,.linkbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hidden{display:none!important}
+/* quiz */
+.progress{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted);margin-bottom:22px}
+.bar{flex:1;height:6px;background:var(--soft);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .25s ease}
+.qnum{font-variant-numeric:tabular-nums;min-width:56px}
+.statement{font-family:var(--serif);font-size:clamp(19px,4.6vw,23px);line-height:1.65;margin:0 0 26px;min-height:4.95em}
+.choices{display:grid;gap:9px}
+.choice{appearance:none;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;display:flex;align-items:center;gap:12px}
+.choice:hover{border-color:var(--accent)}
+.choice.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+.choice .k{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--soft);color:var(--muted)}
+.dots{display:inline-flex;gap:3px;margin-left:auto}
+.dots b{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dots b.f{background:var(--accent)}
+.qfoot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px}
+.linkbtn{appearance:none;background:none;border:0;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.linkbtn:hover{color:var(--ink)}
+.linkbtn[disabled]{visibility:hidden}
+.keys{font-size:12px;color:var(--faint)}
+@media (hover:none){.keys{display:none}}
+/* result */
+.typehead{border-left:6px solid var(--tc,var(--accent));padding:4px 0 4px 16px;margin:6px 0 18px}
+.typehead .lab{font-size:13px;color:var(--muted);font-weight:600}
+.typehead .name{font-family:var(--serif);font-size:clamp(25px,6vw,32px);line-height:1.35;font-weight:600;margin:4px 0}
+.typehead .ppl{font-size:13px;color:var(--faint)}
+.desc{margin:0 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.tags span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}
+.second{font-size:14px;color:var(--muted);margin-top:14px}
+.fitrow{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:4px 12px;align-items:center;margin:10px 0}
+.fitrow .nm{font-size:14px;display:flex;gap:8px;align-items:center;min-width:0}
+.fitrow .nm span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fitrow .sw{flex:none;width:10px;height:10px;border-radius:3px}
+.fitrow .val{font-size:14px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.fitrow .track{grid-column:1 / -1;height:8px;background:var(--soft);border-radius:999px;overflow:hidden}
+.fitrow .track i{display:block;height:100%;border-radius:999px}
+.fitrow.best .nm{font-weight:700}
+.fitrow.best .val{color:var(--ink);font-weight:700}
+.note{font-size:13px;color:var(--faint);margin:6px 0 0}
+.scale{position:relative;height:84px;margin:8px 4px 4px}
+.scale .axis{position:absolute;left:0;right:0;top:40px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--c1),var(--soft) 50%,var(--c2))}
+.scale .tick{position:absolute;top:50px;font-size:11px;color:var(--faint);transform:translateX(-50%)}
+.mk{position:absolute;top:30px;transform:translateX(-50%);width:3px;height:24px;border-radius:2px;background:var(--faint)}
+.mk.you{width:16px;height:16px;top:34px;border-radius:50%;background:var(--ink);border:3px solid var(--card);box-shadow:0 0 0 1px var(--ink)}
+.mk.cl{width:10px;height:10px;top:37px;border-radius:50%;border:2px solid var(--card)}
+.scorebig{font-family:var(--serif);font-size:34px;font-weight:600;line-height:1}
+.scorebig small{font-size:15px;color:var(--muted);font-family:var(--sans);font-weight:400;margin-left:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin-top:6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.legend i.bar2{width:3px;height:12px;border-radius:2px;background:var(--faint)}
+.diff{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.diff li{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.diff .st{font-family:var(--serif);font-size:15px;margin-bottom:6px}
+.diff .nums{display:flex;gap:16px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.diff .nums b{color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.toast{font-size:13px;color:var(--c3);min-height:1.5em;margin-top:8px}
+.types{display:grid;gap:10px}
+.types details{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.types summary{cursor:pointer;font-weight:600;font-size:15px;display:flex;gap:10px;align-items:center;list-style:none}
+.types summary::-webkit-details-marker{display:none}
+.types summary::after{content:"＋";margin-left:auto;color:var(--faint);font-weight:400}
+.types details[open] summary::after{content:"－"}
+.types summary .sw{width:10px;height:10px;border-radius:3px;flex:none}
+.types p{font-size:14px;margin:10px 0 4px;color:var(--muted)}
+.about{margin-top:26px;font-size:13px;color:var(--muted);line-height:1.8}
+.about h2{margin-top:0}
+.about p{margin:0 0 10px}
+.ai{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:10px 14px}
+footer{text-align:center;font-size:12px;color:var(--faint);margin-top:24px}
+
+.roles{display:grid;gap:10px;margin:18px 0 8px}
+.role{appearance:none;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer}
+.role:hover{border-color:var(--accent)}
+.role b{display:block;font-size:16px}
+.role[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card));box-shadow:inset 0 0 0 1px var(--accent)}
+.role.pos{padding:10px 14px}
+.role.pos b::before{content:"☐ ";color:var(--faint)}
+.role.pos[aria-pressed="true"] b::before{content:"☑ ";color:var(--accent)}
+.role span{font-size:13px;color:var(--muted)}
+.xq{margin:0 0 20px}
+.xq p{margin:0 0 8px;font-weight:600;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip:focus-visible,.role:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.big{font-size:15px;margin:4px 0 14px}
+.big b{font-family:var(--serif);font-size:20px}
+table.grp{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+table.grp th{font-size:12px;color:var(--faint);font-weight:600;text-align:left;padding:6px 6px;border-bottom:1px solid var(--line)}
+table.grp td{padding:8px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+table.grp td.n,table.grp th.n{text-align:right}
+table.grp tr.all td{color:var(--muted)}
+.labels{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.labels li{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
+.labels .verdict{display:block;margin-top:6px;font-weight:600}
+.labels .verdict.ok{color:var(--c3)} .labels .verdict.ng{color:var(--c1)}
+.distbar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:8px 0 6px}
+.distbar span{display:grid;place-items:center;font-size:11px;color:#fff;font-weight:700;min-width:0}
+.sub{border-top:1px solid var(--line);margin-top:30px;padding-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="brand">A philosophy-of-physics type quiz</span><a class="lang" href="index.html" hreflang="ja">日本語</a></div>
+
+  <main class="card">
+    <section id="start">
+      <div class="kicker">A philosophy-of-physics type quiz</div>
+      <h1>What kind of scientific realist are you?</h1>
+      <p>Rate how much you agree with 29 statements about physics. The quiz tells you which of the five types found in a survey of 384 physicists is closest to your own view. Along the way you are asked about your own philosophical position and, if you do research in physics, about your research, so you can see whether your label matches your type and how you compare with physicists like you.</p>
+      <div class="meta"><span>29 statements + 2 extra questions</span><span>About 5 minutes</span></div>
+      <p class="hint">Words like “truth” and “reality” mean different things to different people. Don’t overthink it: go with your first impression.</p>
+      <button class="btn" id="startBtn" type="button">Start the quiz</button>
+    </section>
+
+    <section id="quiz" class="hidden" aria-live="polite">
+      <div class="progress"><span class="qnum" id="qnum"></span><div class="bar"><i id="barFill"></i></div><span id="pct"></span></div>
+      <p class="statement" id="statement"></p>
+      <div class="choices" id="choices"></div>
+      <div class="qfoot">
+        <button class="linkbtn" id="backBtn" type="button">← Back to the previous statement</button>
+        <span class="keys">You can also answer with the keys 1–5 (0 to skip)</span>
+      </div>
+    </section>
+
+    <section id="extra" class="hidden"></section>
+    <section id="result" class="hidden"></section>
+  </main>
+
+  <section class="about">
+    <h2>About this page</h2>
+    <p class="ai"><b>Use of AI:</b> This page was made with the help of AI (Claude, by Anthropic). The type descriptions, the short glosses of the positions, the page’s design and code, and the statistics computed from the public data were produced by AI. They may contain errors; please consult the original paper and dataset for accurate information.</p>
+    <p><b>Source of the statements and data:</b> The statements and the response data come from Sperber, C. (2023). Online Materials for “Physicists’ Views on Scientific Realism”. Mendeley Data, v1. <a href="https://doi.org/10.17632/w2pfxfj9gb.1" target="_blank" rel="noopener">doi:10.17632/w2pfxfj9gb.1</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+    <p><b>Changes made:</b> The statements appear as worded in the survey (a Japanese translation is on the Japanese page). Answers use five levels (0, 25, 50, 75, 100) instead of a 0–100 slider. One statement not used to form the clusters (building a bigger particle collider) is left out. The type means, overall means, physicists’ group figures, and the philosophers’ type distribution and per-position figures were recomputed from the public data, applying the exclusions in the published analysis script (384 physicists and 152 philosophers; the paper reports 151 philosophers).</p>
+    <p><b>Original study:</b> Henne, C., Tomczyk, H. &amp; Sperber, C. (2024). Physicists’ views on scientific realism. <i>European Journal for Philosophy of Science</i>, 14, Article 10. <a href="https://doi.org/10.1007/s13194-024-00570-z" target="_blank" rel="noopener">doi:10.1007/s13194-024-00570-z</a>. The type names and descriptions summarize the interpretation in Section 4.1.</p>
+    <p><b>How the type is chosen:</b> Using the statements you answered (up to 29), the quiz computes the distance (root-mean-square gap) between your answers and each type’s means and picks the closest type, the same idea the paper used to assign philosophers to the physicists’ types. Because you answer on five levels, the result can differ from what a 0–100 answer would give.</p>
+    <p><b>Unofficial:</b> This is an independent, unofficial page with no connection to the authors of the paper or the dataset.</p>
+    <p><b>Privacy:</b> Your answers are processed only in your browser. Nothing is sent or stored.</p>
+  </section>
+  <footer>An unofficial quiz made with the help of AI (Claude). Statements and data: Sperber (2023), Mendeley Data, CC BY 4.0.</footer>
+</div>
+
+<script>
+"use strict";
+const T = {"lang": "en", "choices": ["Strongly disagree", "Disagree", "Neither agree nor disagree", "Agree", "Strongly agree"], "skip": "I don’t understand this / prefer not to answer (skip)", "back": "Back to the previous statement", "labels": ["Scientific realism", "Instrumentalism", "Constructive empiricism", "Entity realism", "Structural realism", "Perspectivism", "Pluralism", "Social constructionism", "Relativism", "Logical empiricism", "Other"], "best": "The type closest to you", "second": "Second closest:", "fit": "How close you are to each type", "fit_note": "The number is the average gap per statement, in points on a 0–100 scale. Smaller means closer.", "score": "Realism score", "score_note": "0 is extreme instrumentalism and 100 is extreme realism: the mean of the 14 realist statements as given and the 8 instrumentalist statements reversed, as in the original paper.", "you": "You", "phys": "All physicists", "phil": "All philosophers of science", "diff": "Where you part ways with this type", "diff_you": "You", "diff_type": "Type mean", "kw": "Keywords", "sec_none": "Compared with physicists and philosophers", "pct": "Your realism score is higher than about {p}% of the {n} {who}.", "who_phys": "physicists", "who_philo": "philosophers of science", "philo_dist": "How philosophers of science fall into the five types", "philo_dist_note": "Philosophers’ answers assigned to the physicists’ types by the same method.", "label_h": "Your self-declared position versus your type", "label_line": "The {n} philosophers who chose “{label}”: mean score {score}; most common type C{top} ({toppct}%); your type C{you}: {youpct}%.", "label_match": "Your answers put you in the same type as the majority who hold this position.", "label_mismatch": "Your answers put you in a different type from the majority who hold this position.", "label_small": "(small group: take with caution)", "label_none": "You did not choose a position, so there is no comparison. Take the quiz again to choose one.", "share": "Post on X", "copy": "Copy result", "copied": "Your result has been copied to the clipboard", "retry": "Take the quiz again", "others": "The five types", "few": "Too few statements were answered to find your type. Please answer at least 10.", "few_btn": "Start over", "share_text": "The type of scientific realist closest to me is “{name}” (realism score {score}).", "hashtag": "ScientificRealismQuiz", "people": "{n} physicists", "clusters": [{"name": "The Perspectival Instrumentalists", "kw": ["instrumentalism", "perspectivism", "fictionalism", "constructivism"], "desc": "The most antirealist of the five. They doubt that theories are true or that physicists “discover” imperceptible objects, and agree that such objects are useful fictions or constructions of communities of physicists. Theories, for them, are idealizations from limited points of view. Yet they firmly accept that there is something in the world that behaves like an electron."}, {"name": "The Standard Scientific Realists", "kw": ["scientific realism", "approximate truth", "metaphysical realism", "discovery"], "desc": "Textbook scientific realism. Our best theories are true or approximately true, physics reveals what the world is really like, and electrons exist “out there” independently of our theories. They clearly reject constructivism and internal realism, which asks about existence only within a model. This is the largest group among physicists."}, {"name": "The Pluralist-Perspectival Realists", "kw": ["entity realism", "epistemic pluralism", "perspectivism", "metaphysical realism"], "desc": "Strongly realist about entities and theories, yet they also hold that Newtonian mechanics is a true theory and that neither a classical nor a quantum model of a phenomenon is closer to the truth. They agree that theories represent the world from particular points of view: realism combined with a tolerance for several theories side by side."}, {"name": "The Moderate Realists", "kw": ["entity realism", "moderate realism", "caution about truth"], "desc": "Moderate agreement with realist statements. They are confident that entities such as electrons are real but are cautious about the truth of theories themselves, and do not see true theories as the most important goal of physics."}, {"name": "The Undecided Ones?", "kw": ["realism and instrumentalism at once", "perspectivism", "undecided"], "desc": "They tend to agree both with instrumentalist and perspectivist statements and with statements about true theories and real entities; about the only thing they clearly reject is fictionalism. The question mark is there because, as the paper itself cautions, averaging can make the group look as if it agrees with nearly everything."}], "mid_h": "One question about your own position", "mid_note": "Select every position in the scientific realism debate that applies to you (the options are those offered to philosophers of science in the original survey). Your results compare you with the philosophers who chose the same. You may also continue without choosing.", "cont": "Continue", "mid_step": "Your position", "gloss": ["Mature, predictively successful theories are (approximately) true of a mind-independent world, unobservables included (metaphysical, semantic and epistemic commitments)", "Theories are instruments for systematizing and predicting observable phenomena; their claims about unobservables do not aim at literal truth", "The aim of science is empirical adequacy. Theories are read literally, but accepting a theory involves only the belief that it is true about observables; belief about unobservables is suspended (van Fraassen)", "Commitment to the reality of unobservable entities used to intervene in experiments, without commitment to the truth of the theories describing them (Hacking, Cartwright)", "Realist commitment to the mathematical or relational structure preserved through theory change; the nature of the relata is either unknowable (epistemic) or structure is fundamental (ontic) (Worrall, Ladyman)", "Scientific knowledge and representation are relative to historically situated scientific perspectives (systems of theories, models and experimental practice); there is no perspective-independent description (Giere, Massimi)", "Several theories, models, classifications or methods for the same domain can be legitimate without being reducible to or unified with one another (scepticism about the unity of science)", "At least some scientific facts or objects are not uniquely fixed by nature but are constituted by social processes and negotiation", "The justification (or truth) of scientific claims is relative to paradigms, conceptual schemes or cultures, with no neutral standard for comparing them", "Cognitively meaningful statements are either analytic or empirically verifiable (confirmable); theoretical terms get their meaning from observation terms via correspondence rules", "A position not covered by the above", ""], "none_label": "None in particular / not sure", "phys_h": "If you do research in physics", "phys_note": "If you do research in physics (PhD students included), please answer the questions below. Your results will compare you with physicists in the same groups. Otherwise, leave “No” selected and continue.", "q_isphys": "Do you do research in physics?", "yes": "Yes", "no": "No", "phys_step": "About your research", "q_work": "Is your work more theoretical or more experimental?", "q_kind": "Is your work rather basic or applied research?", "q_years": "How many years have you been doing research in physics (since the start of your PhD)?", "q_field": "What is your field of research?", "opt": {"theoretical": "Theoretical", "experimental": "Experimental", "basic": "Basic research", "applied": "Applied research", "y0": "0–4 years", "y5": "5–10 years", "y10": "10–20 years", "y20": "20+ years"}, "fields": ["Nuclear and particle physics", "Atomic, molecular and optical physics", "Condensed matter physics", "Astrophysics", "Applied physics", "Other"], "sec_phys": "You among physicists", "grp_head": ["Group", "n", "Realism score", "Your type"], "grp_note": "“Your type” is the share of physicists in that group who were classified as your type. The paper reports that realism scores rise slightly with seniority (a weak correlation).", "grp_all": "All physicists"};
+const ITEMS = [{"n": 1, "ja": "私たちの最も成功した物理学は、世界が本当はどのようなものであるかを示している。", "en": "Our most successful physics shows us what the world is really like.", "cat": "R", "c": [30.28, 84.63, 82.33, 58.59, 52.78]}, {"n": 2, "ja": "物理学は、宇宙が何でできているのか、そしてどのような仕組みで動いているのかを解き明かす。", "en": "Physics uncovers what the universe is made of and how it works.", "cat": "R", "c": [54.46, 92.8, 89.57, 78.99, 69.69]}, {"n": 3, "ja": "物理学は多くの点で役に立つが、世界の真の本性を明らかにするものではない。", "en": "Physics is useful in many ways, but it does not reveal the true nature of the world.", "cat": "I", "c": [67.51, 18.86, 29.57, 32.82, 66.14]}, {"n": 4, "ja": "私たちの最も成功した物理学に含まれる知覚できない対象は、おそらく存在する。（ここで「知覚できない」対象とは、器具の助けを借りない感覚では知覚できない対象のこと。例：電子、ブラックホールなど）", "en": "The imperceptible objects that are part of our most successful physics probably exist. (by “imperceptible” we mean objects that cannot be perceived by our unaided senses, e.g. electrons, black holes, ...)", "cat": "R", "c": [54.59, 92.64, 89.51, 76.97, 77.98]}, {"n": 5, "ja": "物理学が仮定する知覚できない対象は、有用な虚構にすぎない。", "en": "The imperceptible objects postulated by physics are only useful fictions.", "cat": "I", "c": [66.07, 9.21, 24.13, 26.77, 37.92]}, {"n": 6, "ja": "物理学者は知覚できない対象を発見する。", "en": "Physicists discover imperceptible objects.", "cat": "R", "c": [43.25, 85.97, 85.52, 66.11, 65.46]}, {"n": 7, "ja": "物理学者の共同体は知覚できない対象を構築する。", "en": "Communities of physicists construct imperceptible objects.", "cat": "I", "c": [64.51, 24.02, 55.18, 40.74, 60.98]}, {"n": 8, "ja": "私たちの最良の物理理論は、真であるか、近似的に真である。", "en": "Our best physical theories are true or approximately true.", "cat": "R", "c": [46.77, 88.74, 88.15, 63.64, 71.71]}, {"n": 9, "ja": "物理理論は、自然の隠れた側面を明らかにするものではない。むしろ、現象を分類し、操作し、予測するための道具である。", "en": "Physical theories do not reveal hidden aspects of nature. Instead, they are instruments for the classification, manipulation and prediction of phenomena.", "cat": "I", "c": [71.2, 18.04, 46.71, 35.91, 78.54]}, {"n": 10, "ja": "物理学の最も重要な目標は、真なる理論を私たちにもたらすことである。", "en": "The most important goal of physics is giving us true theories.", "cat": "R", "c": [25.25, 65.9, 61.37, 36.9, 49.22]}, {"n": 11, "ja": "もし別の銀河に高度に発達した文明があれば、その科学者たちは、現在の私たちの物理学に登場する知覚できない対象の多くについて、その存在と性質を発見するだろう。", "en": "If there was a highly advanced civilization in another galaxy, their scientists would discover the existence and properties of many of the imperceptible objects of our current physics.", "cat": "R", "c": [57.26, 92.78, 86.63, 68.1, 69.12]}, {"n": 12, "ja": "現在の物理学の最良の理論は、今後数世紀のうちに大部分が反駁されるだろうと私は予想する。過去に成功した理論の大部分が反駁されてきたのと同じように。", "en": "I expect the best current theories in physics to be largely refuted in the next centuries – in the same way that successful theories were largely refuted in the past.", "cat": "I", "c": [66.87, 38.37, 52.16, 49.81, 58.05]}, {"n": 13, "ja": "電子は存在する。", "en": "Electrons exist.", "cat": "R", "c": [55.72, 96.36, 94.97, 85.97, 83.19]}, {"n": 14, "ja": "電子は、そのあらゆる性質とともに、私たちの理論とは独立に「外の世界に」存在している。", "en": "Electrons, with all their properties, exist “out there”, independently from our theories.", "cat": "R", "c": [43.26, 95.3, 89.44, 75.97, 72.03]}, {"n": 15, "ja": "私たちの理論は、電子の真の本性に近づきつつある。", "en": "Our theories are getting closer to the real nature of the electron.", "cat": "R", "c": [43.79, 87.05, 89.49, 72.04, 65.52]}, {"n": 16, "ja": "電子は、私たちのモデルの中で実在するものとして仮定されている。電子が理論／モデルの「外に」、あるいはそれとは独立に存在するかどうかを問うことには意味がない。", "en": "Electrons are postulated as real within our models; it does not make sense to ask whether they exist “outside” or independently of the theory/model.", "cat": "I", "c": [61.0, 22.16, 43.84, 45.6, 61.6]}, {"n": 17, "ja": "世界には、（私たちが定義するところの）電子のように振る舞う何かがある。", "en": "There is something in the world that behaves like (what we would define as) an electron.", "cat": "R", "c": [76.66, 91.99, 92.41, 81.95, 88.94]}, {"n": 18, "ja": "電子は、足の爪や火山と（少なくとも）同じくらい実在的である。", "en": "Electrons are (at least) as real as toe-nails and volcanoes.", "cat": "R", "c": [48.87, 94.37, 93.15, 76.54, 77.49]}, {"n": 19, "ja": "フォノンは存在する。", "en": "Phonons exist.", "cat": "N", "c": [42.72, 82.8, 84.8, 72.97, 73.08]}, {"n": 20, "ja": "ビッグバンは本当にあった。", "en": "There really was a Big Bang.", "cat": "N", "c": [48.28, 80.97, 76.22, 64.37, 68.05]}, {"n": 21, "ja": "一般相対性理論は真なる理論である。", "en": "General relativity is a true theory.", "cat": "R", "c": [37.59, 83.63, 87.17, 59.18, 74.09]}, {"n": 22, "ja": "一般相対性理論は、時空の本性について私たちに教えてくれる。", "en": "General relativity teaches us about the nature of spacetime.", "cat": "R", "c": [61.02, 90.47, 93.42, 82.37, 74.68]}, {"n": 23, "ja": "一般相対性理論は、自然の根底にある秩序を明かすものではない。それは、たとえば予測を立てたり GPS を構築したりするのに役立つ道具である。", "en": "General relativity is not the revelation of an underlying order of nature. It is a tool that helps us make predictions and construct GPS, for example.", "cat": "I", "c": [62.74, 17.78, 25.16, 32.65, 64.8]}, {"n": 24, "ja": "ニュートン力学は真なる理論である。", "en": "Newtonian mechanics is a true theory.", "cat": "N", "c": [34.18, 71.27, 79.25, 47.31, 73.08]}, {"n": 25, "ja": "ある現象が古典的なモデルでも量子的なモデルでも説明できるなら、どちらのモデルも他方より真理に近いわけではない。", "en": "If a phenomenon can be explained both by a classical model and by a quantum model, neither of the models is closer to the truth than the other.", "cat": "I", "c": [54.2, 22.23, 60.63, 34.67, 57.22]}, {"n": 27, "ja": "物理理論は、宇宙が本当は何でできているのかを教えてはくれないが、私たちの最良の理論の数学的構造は、世界の構造を表している。", "en": "A physical theory cannot tell us what the universe is really made of, but the mathematical structure of our best theories represents the structure of the world.", "cat": "N", "c": [58.8, 39.45, 61.86, 58.77, 64.49]}, {"n": 28, "ja": "同じ現象について互いに対立する複数の理論があることは、物理学にとって価値がある。", "en": "Having mutually conflicting theories about the same phenomena is valuable for physics.", "cat": "N", "c": [83.13, 74.77, 79.67, 79.68, 81.65]}, {"n": 29, "ja": "私たちの科学的知識は、それが定式化された時点で支配的だった文化的伝統や歴史的時代の産物である。", "en": "Our scientific knowledge is the product of the prevailing cultural traditions and historical periods in which they were formulated.", "cat": "N", "c": [66.53, 41.48, 56.43, 50.4, 73.58]}, {"n": 30, "ja": "科学の理論やモデルは、特定の限られた視点から世界を表現する、理想化された構造である。", "en": "Scientific theories and models are idealized structures that represent the world from particular and limited points of view.", "cat": "N", "c": [81.62, 46.84, 77.49, 56.01, 81.37]}];
+const D = {"n_cl": [61, 101, 79, 78, 65], "phys_score": 68.87, "philo_score": 64.51, "phys_q": [24.18, 28.66, 33.67, 34.66, 39.13, 41.87, 42.81, 44.25, 45.25, 47.11, 47.71, 48.56, 49.49, 50.62, 51.32, 51.77, 52.23, 53.11, 54.22, 54.79, 55.35, 55.83, 56.51, 57.69, 58.59, 58.91, 59.48, 59.97, 60.26, 60.96, 61.93, 62.44, 62.89, 63.22, 63.52, 64.82, 65.22, 65.46, 65.98, 66.2, 66.59, 67.28, 67.83, 68.4, 68.68, 69.17, 69.37, 69.46, 70.29, 70.71, 71.14, 71.41, 71.7, 72.09, 72.57, 72.95, 73.31, 73.91, 74.29, 74.77, 75.15, 75.4, 75.84, 76.15, 76.5, 76.95, 77.44, 77.96, 78.38, 78.78, 79.24, 79.76, 80.05, 80.48, 80.55, 80.74, 80.96, 81.48, 81.58, 82.03, 82.18, 82.31, 82.87, 83.08, 83.53, 83.99, 84.38, 84.77, 85.29, 85.89, 86.73, 88.05, 88.62, 89.22, 89.77, 90.45, 90.74, 91.21, 92.35, 95.08, 99.41], "philo_q": [15.64, 21.87, 24.89, 26.54, 27.73, 31.34, 33.44, 37.42, 39.03, 41.24, 42.08, 42.88, 43.65, 44.3, 44.61, 44.9, 45.23, 45.36, 45.6, 46.08, 47.31, 47.73, 48.37, 48.81, 49.07, 49.34, 49.91, 51.0, 51.54, 53.02, 53.3, 53.74, 54.25, 54.89, 56.35, 57.0, 58.27, 58.68, 59.43, 60.13, 60.56, 61.69, 62.09, 62.64, 63.71, 64.49, 64.7, 64.86, 65.22, 66.08, 66.23, 66.55, 67.44, 67.79, 68.55, 68.68, 68.71, 68.92, 69.33, 69.71, 70.17, 70.65, 70.98, 71.47, 71.98, 72.43, 72.91, 74.0, 75.25, 75.74, 76.2, 77.82, 77.82, 78.06, 79.22, 79.99, 80.36, 81.65, 82.08, 83.06, 83.16, 83.75, 83.91, 84.11, 85.33, 86.11, 86.59, 87.39, 88.06, 88.42, 88.63, 88.76, 89.53, 90.26, 90.41, 91.19, 91.97, 92.39, 93.4, 95.32, 97.36], "philo_cl": [44, 42, 8, 42, 16], "groups": {"work": {"theoretical": {"n": 212, "score": 68.81, "cl": [36, 56, 45, 45, 30]}, "experimental": {"n": 171, "score": 68.86, "cl": [25, 45, 33, 33, 35]}}, "kind": {"basic": {"n": 305, "score": 68.58, "cl": [53, 80, 59, 64, 49]}, "applied": {"n": 78, "score": 69.88, "cl": [8, 21, 19, 14, 16]}}, "years": {"y0": {"n": 101, "score": 64.32, "cl": [22, 17, 20, 19, 23]}, "y5": {"n": 107, "score": 68.14, "cl": [19, 30, 16, 26, 16]}, "y10": {"n": 105, "score": 70.34, "cl": [15, 32, 19, 22, 17]}, "y20": {"n": 68, "score": 74.41, "cl": [4, 21, 24, 10, 9]}}, "field": {"Nuclear and particle physics": {"n": 63, "score": 72.66, "cl": [6, 18, 17, 14, 8]}, "Atomic, molecular and optical physics": {"n": 76, "score": 69.53, "cl": [10, 21, 19, 15, 11]}, "Condensed matter physics": {"n": 123, "score": 67.41, "cl": [21, 29, 19, 26, 28]}, "Applied physics": {"n": 22, "score": 68.43, "cl": [3, 6, 5, 1, 7]}, "Other": {"n": 67, "score": 67.64, "cl": [13, 18, 14, 13, 9]}, "Astrophysics": {"n": 30, "score": 67.92, "cl": [8, 8, 4, 8, 2]}}}, "labels": {"Scientific realism": {"n": 62, "score": 77.84, "cl": [1, 34, 1, 22, 4]}, "Instrumentalism": {"n": 19, "score": 47.16, "cl": [12, 1, 0, 3, 3]}, "Constructive empiricism": {"n": 23, "score": 43.69, "cl": [17, 0, 0, 3, 3]}, "Entity realism": {"n": 21, "score": 68.92, "cl": [5, 8, 1, 5, 2]}, "Structural realism": {"n": 35, "score": 68.82, "cl": [7, 11, 2, 13, 2]}, "Perspectivism": {"n": 28, "score": 52.01, "cl": [15, 2, 1, 6, 4]}, "Pluralism": {"n": 43, "score": 57.18, "cl": [18, 6, 2, 11, 6]}, "Social constructionism": {"n": 17, "score": 46.06, "cl": [12, 0, 1, 1, 3]}, "Relativism": {"n": 9, "score": 48.41, "cl": [7, 0, 1, 1, 0]}, "Logical empiricism": {"n": 7, "score": 49.13, "cl": [5, 0, 1, 1, 0]}, "Other": {"n": 37, "score": 58.93, "cl": [12, 3, 3, 12, 7]}}};
+const FIELDS = ["Nuclear and particle physics", "Atomic, molecular and optical physics", "Condensed matter physics", "Astrophysics", "Applied physics", "Other"];
+const LABELS = ["Scientific realism", "Instrumentalism", "Constructive empiricism", "Entity realism", "Structural realism", "Perspectivism", "Pluralism", "Social constructionism", "Relativism", "Logical empiricism", "Other"];
+const VALUES = [0, 25, 50, 75, 100];
+const COLORS = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)"];
+const MIN_ANSWERS = 10, SMALL = 15;
+const MID = 14, PHYS = 22;      // the extra questions come after this many statements
+let demo = {}, isPhys = false;
+
+const $ = id => document.getElementById(id);
+let answers, idx, labelsSel = new Set();
+
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function text(it){ return T.lang === "ja" ? it.ja : it.en; }
+function fmt(x){ return (Math.round(x * 10) / 10).toFixed(1); }
+function pctOf(a, b){ return b ? Math.round(100 * a / b) : 0; }
+function fill(tpl, o){ return tpl.replace(/\{(\w+)\}/g, (_, k) => o[k]); }
+
+function show(id){
+  for (const s of ["start", "quiz", "extra", "result"]) $(s).classList.toggle("hidden", s !== id);
+  window.scrollTo(0, 0);
+}
+
+function begin(){
+  labelsSel = new Set(); demo = {}; isPhys = false; $("extra").dataset.none = "0";
+  answers = new Array(ITEMS.length).fill(undefined); idx = 0;
+  renderQuestion(); show("quiz");
+}
+
+/* ---------- statements ---------- */
+function renderQuestion(){
+  const it = ITEMS[idx], n = ITEMS.length;
+  $("qnum").textContent = `Q${idx + 1} / ${n}`;
+  const p = Math.round(idx / n * 100);
+  $("pct").textContent = p + "%";
+  $("barFill").style.width = p + "%";
+  $("statement").textContent = text(it);
+  const box = $("choices");
+  box.innerHTML = "";
+  T.choices.forEach((label, k) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "choice" + (answers[idx] === VALUES[k] ? " on" : "");
+    b.innerHTML = `<span class="k">${k + 1}</span><span>${esc(label)}</span><span class="dots" aria-hidden="true">${
+      [0,1,2,3,4].map(j => `<b class="${j <= k ? "f" : ""}"></b>`).join("")}</span>`;
+    b.addEventListener("click", () => answer(VALUES[k]));
+    box.appendChild(b);
+  });
+  const s = document.createElement("button");
+  s.type = "button"; s.className = "linkbtn"; s.style.justifySelf = "start"; s.textContent = T.skip;
+  s.addEventListener("click", () => answer(null));
+  box.appendChild(s);
+}
+
+function answer(v){
+  answers[idx] = v;
+  if (idx === MID - 1){ renderMid(); return; }
+  if (idx === PHYS - 1){ renderPhys(); return; }
+  if (idx < ITEMS.length - 1){ idx++; renderQuestion(); return; }
+  renderResult();
+}
+
+function goBack(){
+  if (!$("extra").classList.contains("hidden")){ idx = $("extra").dataset.stop - 1; renderQuestion(); show("quiz"); return; }
+  if (idx === MID){ renderMid(); return; }
+  if (idx === PHYS){ renderPhys(); return; }
+  if (idx > 0){ idx--; renderQuestion(); } else { show("start"); }
+}
+
+/* ---------- mid-quiz question: own position ---------- */
+function renderMid(){
+  const box = $("extra"); box.dataset.stop = MID;
+  const opts = LABELS.map((l, i) => [l, T.labels[i], T.gloss[i]]).concat([["none", T.none_label, ""]]);
+  box.innerHTML = `<div class="progress"><span class="qnum">${esc(T.mid_step)}</span><div class="bar"><i style="width:${Math.round(MID / ITEMS.length * 100)}%"></i></div><span>${Math.round(MID / ITEMS.length * 100)}%</span></div>
+    <h1 style="font-size:23px">${esc(T.mid_h)}</h1>
+    <p class="note" style="margin-bottom:16px">${esc(T.mid_note)}</p>
+    <div class="roles" id="labelOpts">${opts.map(([v, lab, g]) =>
+      `<button class="role pos" type="button" data-v="${esc(v)}" aria-pressed="${v === "none" ? labelsSel.size === 0 && box.dataset.none === "1" : labelsSel.has(v)}"><b>${esc(lab)}</b>${g ? `<span>${esc(g)}</span>` : ""}</button>`).join("")}</div>
+    <div class="actions" style="margin-top:14px"><button class="btn" type="button" id="contBtn">${esc(T.cont)}</button></div>
+    <div class="qfoot"><button class="linkbtn" type="button" id="xBack">← ${esc(T.back)}</button></div>`;
+  $("labelOpts").addEventListener("click", e => {
+    const b = e.target.closest(".pos"); if (!b) return;
+    const v = b.dataset.v;
+    if (v === "none"){ labelsSel.clear(); box.dataset.none = box.dataset.none === "1" ? "0" : "1"; }
+    else { labelsSel.has(v) ? labelsSel.delete(v) : labelsSel.add(v); box.dataset.none = "0"; }
+    box.querySelectorAll(".pos").forEach(x => x.setAttribute("aria-pressed",
+      x.dataset.v === "none" ? String(box.dataset.none === "1") : String(labelsSel.has(x.dataset.v))));
+  });
+  $("contBtn").addEventListener("click", () => { idx = MID; renderQuestion(); show("quiz"); });
+  $("xBack").addEventListener("click", goBack);
+  show("extra");
+}
+
+/* ---------- extra question: physicists ---------- */
+function chipGroup(key, opts){
+  return `<div class="chips" data-key="${key}">${opts.map(([v, lab]) =>
+    `<button class="chip" type="button" data-v="${esc(v)}" aria-pressed="${demo[key] === v}">${esc(lab)}</button>`).join("")}</div>`;
+}
+function renderPhys(){
+  const box = $("extra"); box.dataset.stop = PHYS;
+  const p = Math.round(PHYS / ITEMS.length * 100);
+  box.innerHTML = `<div class="progress"><span class="qnum">${esc(T.phys_step)}</span><div class="bar"><i style="width:${p}%"></i></div><span>${p}%</span></div>
+    <h1 style="font-size:23px">${esc(T.phys_h)}</h1>
+    <p class="note" style="margin-bottom:16px">${esc(T.phys_note)}</p>
+    <div class="xq"><p>${esc(T.q_isphys)}</p><div class="chips" id="isPhys">
+      <button class="chip" type="button" data-v="1" aria-pressed="${isPhys}">${esc(T.yes)}</button>
+      <button class="chip" type="button" data-v="0" aria-pressed="${!isPhys}">${esc(T.no)}</button></div></div>
+    <div id="physQs" class="${isPhys ? "" : "hidden"}">
+      <div class="xq"><p>${esc(T.q_work)}</p>${chipGroup("work", [["theoretical", T.opt.theoretical], ["experimental", T.opt.experimental]])}</div>
+      <div class="xq"><p>${esc(T.q_kind)}</p>${chipGroup("kind", [["basic", T.opt.basic], ["applied", T.opt.applied]])}</div>
+      <div class="xq"><p>${esc(T.q_years)}</p>${chipGroup("years", ["y0", "y5", "y10", "y20"].map(k => [k, T.opt[k]]))}</div>
+      <div class="xq"><p>${esc(T.q_field)}</p>${chipGroup("field", FIELDS.map((f, i) => [f, T.fields[i]]))}</div>
+    </div>
+    <div class="actions" style="margin-top:6px"><button class="btn" type="button" id="contBtn">${esc(T.cont)}</button></div>
+    <div class="qfoot"><button class="linkbtn" type="button" id="xBack">← ${esc(T.back)}</button></div>`;
+  $("isPhys").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    isPhys = b.dataset.v === "1";
+    $("isPhys").querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String((c.dataset.v === "1") === isPhys)));
+    $("physQs").classList.toggle("hidden", !isPhys);
+  });
+  box.querySelectorAll("#physQs .chips").forEach(g => g.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    const key = g.dataset.key, v = b.dataset.v;
+    demo[key] = demo[key] === v ? undefined : v;
+    g.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.v === demo[key])));
+  }));
+  $("contBtn").addEventListener("click", () => { idx = PHYS; renderQuestion(); show("quiz"); });
+  $("xBack").addEventListener("click", goBack);
+  show("extra");
+}
+
+/* ---------- computation ---------- */
+function compute(){
+  const dist = [0,1,2,3,4].map(k => {
+    let ss = 0, m = 0;
+    ITEMS.forEach((it, i) => { if (typeof answers[i] === "number"){ ss += (answers[i] - it.c[k]) ** 2; m++; } });
+    return m ? Math.sqrt(ss / m) : NaN;
+  });
+  const answered = answers.filter(a => typeof a === "number").length;
+  const order = [0,1,2,3,4].sort((a, b) => dist[a] - dist[b]);
+  let sum = 0, cnt = 0;
+  ITEMS.forEach((it, i) => {
+    if (typeof answers[i] !== "number") return;
+    if (it.cat === "R"){ sum += answers[i]; cnt++; }
+    else if (it.cat === "I"){ sum += 100 - answers[i]; cnt++; }
+  });
+  const clScore = [0,1,2,3,4].map(k => {
+    let s = 0, c = 0;
+    ITEMS.forEach(it => { if (it.cat === "R"){ s += it.c[k]; c++; } else if (it.cat === "I"){ s += 100 - it.c[k]; c++; } });
+    return s / c;
+  });
+  return {dist, order, answered, score: cnt ? sum / cnt : NaN, clScore};
+}
+
+function percentile(q, s){            // q = 101 percentiles (0..100) of a score distribution
+  if (s <= q[0]) return 0;
+  if (s >= q[100]) return 100;
+  for (let i = 1; i <= 100; i++) if (s < q[i]) return (i - 1) + (q[i] === q[i - 1] ? 0 : (s - q[i - 1]) / (q[i] - q[i - 1]));
+  return 100;
+}
+
+function pos(v){ return `${Math.max(0, Math.min(100, v))}%`; }
+
+/* ---------- branch sections ---------- */
+function pctLine(q, n, who, s){ return `<p class="big">${fill(esc(T.pct), {who: esc(who), n, p: `<b>${Math.round(percentile(q, s))}</b>`})}</p>`; }
+
+function distBar(counts){
+  const tot = counts.reduce((a, c) => a + c, 0);
+  return `<div class="distbar">${counts.map((c, k) => c ? `<span style="width:${100 * c / tot}%;background:${COLORS[k]}" title="C${k + 1}: ${c}">${pctOf(c, tot) >= 8 ? "C" + (k + 1) : ""}</span>` : "").join("")}</div>
+    <div class="legend">${counts.map((c, k) => `<span><i style="background:${COLORS[k]}"></i>C${k + 1} ${pctOf(c, tot)}%</span>`).join("")}</div>`;
+}
+
+function labelBlock(b){
+  if (labelsSel.size === 0) return `<p class="note">${esc(T.label_none)}</p>`;
+  return `<ul class="labels">${LABELS.filter(l => labelsSel.has(l)).map(l => {
+      const g = D.labels[l]; if (!g || !g.n) return "";
+      const top = g.cl.indexOf(Math.max(...g.cl));
+      const line = fill(esc(T.label_line), {label: esc(T.labels[LABELS.indexOf(l)]), n: g.n, score: fmt(g.score),
+                         top: top + 1, toppct: pctOf(g.cl[top], g.n), you: b + 1, youpct: pctOf(g.cl[b], g.n)});
+      const ok = top === b;
+      return `<li>${line}${g.n < SMALL ? " " + esc(T.label_small) : ""}<span class="verdict ${ok ? "ok" : "ng"}">${esc(ok ? T.label_match : T.label_mismatch)}</span></li>`;
+    }).join("")}</ul>`;
+}
+
+function physSection(r, b){
+  const rows = [];
+  const add = (key, val, label) => {
+    const g = D.groups[key] && D.groups[key][val]; if (!g || !g.n) return;
+    rows.push(`<tr><td>${esc(label)}</td><td class="n">${g.n}</td><td class="n">${fmt(g.score)}</td><td class="n">${pctOf(g.cl[b], g.n)}%</td></tr>`);
+  };
+  if (demo.work) add("work", demo.work, T.opt[demo.work]);
+  if (demo.kind) add("kind", demo.kind, T.opt[demo.kind]);
+  if (demo.years) add("years", demo.years, T.opt[demo.years]);
+  if (demo.field) add("field", demo.field, T.fields[FIELDS.indexOf(demo.field)]);
+  const nAll = D.n_cl.reduce((a, c) => a + c, 0);
+  rows.push(`<tr class="all"><td>${esc(T.grp_all)}</td><td class="n">${nAll}</td><td class="n">${fmt(D.phys_score)}</td><td class="n">${pctOf(D.n_cl[b], nAll)}%</td></tr>`);
+  return `<h2>${esc(T.sec_phys)}</h2>
+    <table class="grp"><thead><tr>${T.grp_head.map((h, i) => `<th class="${i ? "n" : ""}">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>
+    <p class="note">${esc(T.grp_note)}</p>`;
+}
+
+function compareSection(r, b){
+  const nP = D.n_cl.reduce((a, c) => a + c, 0), nF = D.philo_cl.reduce((a, c) => a + c, 0);
+  return `<div class="sub"><h2>${esc(T.label_h)}</h2>${labelBlock(b)}
+    <h2>${esc(T.sec_none)}</h2>${pctLine(D.phys_q, nP, T.who_phys, r.score)}${pctLine(D.philo_q, nF, T.who_philo, r.score)}
+    ${isPhys ? physSection(r, b) : ""}
+    <h2>${esc(T.philo_dist)}</h2>${distBar(D.philo_cl)}<p class="note">${esc(T.philo_dist_note)}</p></div>`;
+}
+
+/* ---------- result ---------- */
+function renderResult(){
+  const r = compute(), box = $("result");
+  if (r.answered < MIN_ANSWERS){
+    box.innerHTML = `<p>${esc(T.few)}</p><div class="actions"><button class="btn" type="button" id="againBtn">${esc(T.few_btn)}</button></div>`;
+    $("againBtn").addEventListener("click", begin);
+    show("result");
+    return;
+  }
+  const b = r.order[0], s2 = r.order[1], C = T.clusters;
+  const diffs = ITEMS.map((it, i) => ({it, you: answers[i], d: typeof answers[i] === "number" ? answers[i] - it.c[b] : null}))
+    .filter(x => x.d !== null).sort((a, b2) => Math.abs(b2.d) - Math.abs(a.d)).slice(0, 3);
+  const fitRows = [0,1,2,3,4].map(k => {
+    const w = Math.max(4, 100 * (1 - r.dist[k] / 60));
+    return `<div class="fitrow${k === b ? " best" : ""}">
+      <div class="nm"><span class="sw" style="background:${COLORS[k]}"></span><span>C${k + 1}　${esc(C[k].name)}</span></div>
+      <div class="val">${fmt(r.dist[k])}</div>
+      <div class="track"><i style="width:${w}%;background:${COLORS[k]}"></i></div></div>`;
+  }).join("");
+  const markers = [0,1,2,3,4].map(k =>
+      `<span class="mk cl" style="left:${pos(r.clScore[k])};background:${COLORS[k]}" title="C${k + 1}: ${fmt(r.clScore[k])}"></span>`).join("")
+    + `<span class="mk" style="left:${pos(D.phys_score)}" title="${esc(T.phys)}: ${fmt(D.phys_score)}"></span>`
+    + `<span class="mk" style="left:${pos(D.philo_score)};background:var(--muted)" title="${esc(T.phil)}: ${fmt(D.philo_score)}"></span>`
+    + `<span class="mk you" style="left:${pos(r.score)}" title="${esc(T.you)}: ${fmt(r.score)}"></span>`;
+  const ticks = [0, 25, 50, 75, 100].map(v => `<span class="tick" style="left:${v}%">${v}</span>`).join("");
+  const branch = compareSection(r, b);
+  const paren = s => T.lang === "ja" ? `（${s}）` : ` (${s})`;
+
+  box.innerHTML = `
+    <div class="typehead" style="--tc:${COLORS[b]}">
+      <div class="lab">${esc(T.best)}</div>
+      <div class="name">${esc(C[b].name)}</div>
+      <div class="ppl">C${b + 1} ・ ${esc(T.people.replace("{n}", D.n_cl[b]))}</div>
+    </div>
+    <p class="desc">${esc(C[b].desc)}</p>
+    <div class="tags" aria-label="${esc(T.kw)}">${C[b].kw.map(k => `<span>${esc(k)}</span>`).join("")}</div>
+    <p class="second">${esc(T.second)} <b style="color:var(--ink)">C${s2 + 1}　${esc(C[s2].name)}</b>${paren(fmt(r.dist[s2]))}</p>
+
+    <h2>${esc(T.fit)}</h2>
+    ${fitRows}
+    <p class="note">${esc(T.fit_note)}</p>
+
+    <h2>${esc(T.score)}</h2>
+    <div class="scorebig">${fmt(r.score)}<small>/ 100</small></div>
+    <div class="scale" role="img" aria-label="${esc(T.score)}: ${fmt(r.score)}"><span class="axis"></span>${ticks}${markers}</div>
+    <div class="legend">
+      <span><i style="background:var(--ink)"></i>${esc(T.you)} ${fmt(r.score)}</span>
+      <span><i class="bar2"></i>${esc(T.phys)} ${fmt(D.phys_score)}</span>
+      <span><i class="bar2" style="background:var(--muted)"></i>${esc(T.phil)} ${fmt(D.philo_score)}</span>
+      ${[0,1,2,3,4].map(k => `<span><i style="background:${COLORS[k]}"></i>C${k + 1} ${fmt(r.clScore[k])}</span>`).join("")}
+    </div>
+    <p class="note">${esc(T.score_note)}</p>
+
+    ${branch}
+
+    <h2>${esc(T.diff)}</h2>
+    <ul class="diff">${diffs.map(x => `<li><div class="st">${esc(text(x.it))}</div>
+      <div class="nums"><span>${esc(T.diff_you)} <b>${x.you}</b></span><span>${esc(T.diff_type)} <b>${fmt(x.it.c[b])}</b></span></div></li>`).join("")}</ul>
+
+    <div class="actions">
+      <button class="btn" type="button" id="xBtn">${esc(T.share)}</button>
+      <button class="btn ghost" type="button" id="copyBtn">${esc(T.copy)}</button>
+      <button class="btn ghost" type="button" id="retryBtn">${esc(T.retry)}</button>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+
+    <h2>${esc(T.others)}</h2>
+    <div class="types">${[0,1,2,3,4].map(k => `<details${k === b ? " open" : ""}><summary><span class="sw" style="background:${COLORS[k]}"></span>C${k + 1}　${esc(C[k].name)}</summary>
+      <p>${esc(C[k].desc)}</p><div class="tags">${C[k].kw.map(w => `<span>${esc(w)}</span>`).join("")}</div></details>`).join("")}</div>`;
+
+  const shareText = fill(T.share_text, {name: C[b].name, score: Math.round(r.score)});
+  const url = location.href.split("#")[0];
+  $("xBtn").addEventListener("click", () => {
+    const u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText)
+      + "&hashtags=" + encodeURIComponent(T.hashtag) + (url.startsWith("http") ? "&url=" + encodeURIComponent(url) : "");
+    window.open(u, "_blank", "noopener");
+  });
+  $("copyBtn").addEventListener("click", async () => {
+    const body = shareText + " #" + T.hashtag + (url.startsWith("http") ? "\n" + url : "");
+    try { await navigator.clipboard.writeText(body); }
+    catch (e) {
+      const ta = document.createElement("textarea"); ta.value = body; document.body.appendChild(ta);
+      ta.select(); try { document.execCommand("copy"); } catch (e2) {} ta.remove();
+    }
+    $("toast").textContent = T.copied;
+  });
+  $("retryBtn").addEventListener("click", begin);
+  show("result");
+}
+
+$("startBtn").addEventListener("click", begin);
+$("backBtn").addEventListener("click", goBack);
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key >= "1" && e.key <= "5") answer(VALUES[+e.key - 1]);
+  else if (e.key === "0") answer(null);
+  else if (e.key === "Backspace"){ e.preventDefault(); goBack(); }
+});
+</script>
+</body>
+</html>
